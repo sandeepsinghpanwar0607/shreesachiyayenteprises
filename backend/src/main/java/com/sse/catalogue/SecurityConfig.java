@@ -25,7 +25,12 @@ public class SecurityConfig {
   @Bean PasswordEncoder encoder(){ return new BCryptPasswordEncoder(); }
   @Bean CorsConfigurationSource cors(){
     CorsConfiguration c = new CorsConfiguration();
-    c.setAllowedOrigins(List.of(origin.split(",")));
+   c.setAllowedOrigins(
+    List.of(origin.split(","))
+        .stream()
+        .map(String::trim)
+        .toList()
+);
     c.setAllowedMethods(List.of("GET","POST","PUT","PATCH","DELETE","OPTIONS"));
     c.setAllowedHeaders(List.of("*"));
     UrlBasedCorsConfigurationSource s = new UrlBasedCorsConfigurationSource();
